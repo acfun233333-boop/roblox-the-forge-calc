@@ -1,0 +1,19 @@
+# Roblox The Forge Ore Multiplier & 30% Trait Threshold Calculator (2026)
+
+> Free Roblox The Forge crafting calculator solving weighted ore multipliers (Darkryte 6.3x, Demonite 5.5x, Magmaite 5.0x, Eye Ore 4.0x), 10% activation and 30% max trait thresholds, and Masterwork weapon/armor DPS.
+
+- English: https://acfun233333-boop.github.io/roblox-the-forge-calc/
+- Simplified Chinese (中文版): https://acfun233333-boop.github.io/roblox-the-forge-calc/zh/
+- Spanish (Español): https://acfun233333-boop.github.io/roblox-the-forge-calc/es/
+- Portuguese (Português): https://acfun233333-boop.github.io/roblox-the-forge-calc/pt/
+- Japanese (日本語): https://acfun233333-boop.github.io/roblox-the-forge-calc/ja/
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/darkryte-best-recipes.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/demonite-best-recipes.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/magmaite-best-recipes.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/eye-ore-crit-recipes.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/rivalite-best-recipes.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/best-katana-recipes-the-forge.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/best-greatsword-recipes-the-forge.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/best-armor-recipes-the-forge.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/30-percent-trait-threshold-guide.html
+- https://acfun233333-boop.github.io/roblox-the-forge-calc/all-ores-tier-list-multipliers.html

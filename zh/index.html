@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="45A016v5JulVTiAPfw8WV8_ZdAjnf3reCNEuqM2Y7FA" />
+  <meta name="msvalidate.01" content="40AD2C5222BC55C112F1538C1C261D9F" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8TZXJ3XPX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F8TZXJ3XPX');</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roblox The Forge 锻造计算器 — 矿石倍率、30% 词条阈值与毕业配方</title>
+  <meta name="description" content="免费 Roblox The Forge 锻造计算器：精确计算 Darkryte(6.3x)、Demonite(5.5x)、Magmaite(5.0x)、Eye Ore(4.0x) 加权倍率、10% 激活与 30% 满级被动阈值及 Masterwork 伤害。">
+  <link rel="canonical" href="https://acfun233333-boop.github.io/roblox-the-forge-calc/zh/">
+  <link rel="alternate" hreflang="en" href="https://acfun233333-boop.github.io/roblox-the-forge-calc/">
+  <link rel="alternate" hreflang="es" href="https://acfun233333-boop.github.io/roblox-the-forge-calc/es/">
+  <link rel="alternate" hreflang="pt" href="https://acfun233333-boop.github.io/roblox-the-forge-calc/pt/">
+  <link rel="alternate" hreflang="ja" href="https://acfun233333-boop.github.io/roblox-the-forge-calc/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://acfun233333-boop.github.io/roblox-the-forge-calc/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://acfun233333-boop.github.io/roblox-the-forge-calc/">
+  <meta property="og:title" content="Roblox The Forge 锻造计算器 — 矿石倍率、30% 词条阈值与毕业配方">
+  <meta property="og:image" content="https://acfun233333-boop.github.io/roblox-the-forge-calc/assets/og-image.png">
+  <link rel="stylesheet" href="../style.css">
+<style data-matrix-css="1">
+@media (max-width: 760px) {
+  .ad-banner-728 { max-width: 100% !important; overflow-x: auto !important; justify-content: flex-start !important; -webkit-overflow-scrolling: touch; }
+  .ad-banner-728 iframe { flex-shrink: 0; }
+}
+.matrix-family-card { margin: 22px auto 16px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(148,163,184,0.28); background: rgba(15,23,42,0.06); }
+.matrix-family-card h2 { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.35; }
+.matrix-family-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.matrix-family-links a { display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.08); color: inherit; transition: transform .15s ease, border-color .15s ease; }
+.matrix-family-links a:hover { transform: translateY(-1px); border-color: rgba(56,189,248,0.75); }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">🔥 The Forge 锻造计算器 <span class="badge">中文版</span></a>
+      <nav class="nav">
+        <a href="../index.html">EN</a>
+        <a href="../es/index.html">ES</a>
+        <a href="../pt/index.html">PT</a>
+        <a href="../ja/index.html">JA</a>
+        <a href="../zh/index.html" class="active">中文</a>
+        <a href="../all-ores-tier-list-multipliers.html">矿石梯度榜</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="ad-banner-728" aria-label="Advertisement" style="width:100%;max-width:740px;margin:0 auto 14px;min-height:90px;display:flex;justify-content:center;align-items:center;overflow:hidden;">
+      <script>
+        atOptions = {
+          'key' : '58e7ec0127e7b1b1457c7a83a70e2176',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/58e7ec0127e7b1b1457c7a83a70e2176"></script>
+    </div>
+    <section class="shell">
+      <h1>Roblox The Forge 矿石倍率与 30% 词条配方计算器</h1>
+      <p class="bluf"><strong>支持最多 4 种矿石组合配比，实时求解加权锻造倍率、10% 激活与 30% 满效被动词条、武器类型区间及 Masterwork 预估基础伤害。</strong></p>
+      <div class="grid-2">
+        <div class="panel">
+          <h2>1. 熔炉矿石配比（最多 4 种）</h2>
+          <div id="oreSlots"></div>
+          <label style="display:block;font-size:0.78rem;color:var(--muted);font-weight:700;margin:10px 0 4px;">锻造品质等级</label>
+          <select id="qualitySelect">
+            <option value="1.15" selected>✨ Masterwork 完美 (100% — 1.15x)</option>
+            <option value="1.0">⚒️ Normal 普通 (1.00x)</option>
+            <option value="0.85">🪨 Subpar 次品 (0.85x)</option>
+          </select>
+        </div>
+        <div class="panel">
+          <h2>2. 锻造结果与已激活词条</h2>
+          <div class="res-box">
+            <div style="font-size:0.78rem;text-transform:uppercase;color:var(--orange);font-weight:800;">最终加权锻造倍率</div>
+            <div class="res-val" id="avgMult">5.87x</div>
+          </div>
+          <ul class="stat-list">
+            <li><span>矿石总数</span><strong id="statOres">12 Ores</strong></li>
+            <li><span>武器/护甲区间</span><strong id="statWeapon">Gauntlets / Greatsword</strong></li>
+            <li><span>预估基础伤害</span><strong id="statDmg">~211 Base DMG</strong></li>
+            <li style="flex-direction:column;gap:4px;"><span>激活被动（≥10% 触发 / ≥30% 满额）：</span><strong id="statTraits" style="color:var(--gold);font-size:0.84rem;"></strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <div class="ad-wrap" aria-label="Advertisement">
+      <div id="container-1bdbbdad6a2acc6546c24332c0c0223d"></div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/1bdbbdad6a2acc6546c24332c0c0223d"></script>
+    </div>
+    <section class="card">
+      <h2>热门毕业矿石与武器配方指南（英文原版详表）</h2>
+      <div class="cross-links"><a href="../darkryte-best-recipes.html">Darkryte 毕业配方</a><a href="../demonite-best-recipes.html">Demonite 毕业配方</a><a href="../magmaite-best-recipes.html">Magmaite 毕业配方</a><a href="../eye-ore-crit-recipes.html">Eye Ore 增伤配方 (+15%)</a><a href="../rivalite-best-recipes.html">Rivalite 暴击配方 (+20%)</a><a href="../best-katana-recipes-the-forge.html">最强太刀 Katana 配方</a><a href="../best-greatsword-recipes-the-forge.html">最强巨剑 Greatsword 配方</a><a href="../best-armor-recipes-the-forge.html">最强重甲与神话护甲配方</a></div>
+    </section>
+      <section class="matrix-family-card" data-matrix-family="1" aria-label="Related Tools">
+      <h2>🎮 更多免费 Roblox 爆款工具与计算器</h2>
+      <div class="matrix-family-links">
+        <a href="https://acfun233333-boop.github.io/roblox-grow-a-garden-calc/zh/" data-matrix-link="1">🌱 Grow a Garden 突变估值计算</a>
+        <a href="https://acfun233333-boop.github.io/blox-fruits-trade-calculator/zh/" data-matrix-link="1">🍇 Blox Fruits 交易胜负计算器</a>
+        <a href="https://acfun233333-boop.github.io/robux-tax-calculator/zh/" data-matrix-link="1">💎 Robux 30%税率与DevEx换算</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><div>&copy; 2026 The Forge Fan Calculator.</div><div><a href="../index.html">English</a> · <a href="../privacy.html">隐私政策</a></div></div></footer>
+  <script src="../calc.js"></script>
+<script data-matrix-ga="1">
+(function(){
+  if (window.__matrixGaBound) return;
+  window.__matrixGaBound = true;
+  var siteSlug = (location.pathname.split('/').filter(Boolean)[0]) || 'root';
+  var lastToolTs = 0;
+  function sendEvt(name, params) {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', name, Object.assign({ site_slug: siteSlug }, params || {}));
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('click', function(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) {
+      var href = a.getAttribute('href') || '';
+      if (a.hasAttribute('data-matrix-link') || (href.indexOf('acfun233333-boop.github.io/') !== -1 && href.indexOf('/' + siteSlug + '/') === -1)) {
+        var m = href.match(/github\.io\/([^\/?#]+)/);
+        sendEvt('matrix_cross_click', { target_site: m ? m[1] : href, link_text: (a.textContent || '').trim().slice(0, 60) });
+      }
+      return;
+    }
+    var btn = e.target && e.target.closest ? e.target.closest('button, [role="button"]') : null;
+    if (!btn) return;
+    var label = ((btn.id || '') + ' ' + (btn.textContent || '')).toLowerCase();
+    if (/download|share|copy|png|export|certificate|challenge|导出|下载|分享|复制|证书/.test(label)) {
+      sendEvt('share_or_download', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+    } else {
+      var now = Date.now();
+      if (now - lastToolTs > 4000) {
+        lastToolTs = now;
+        sendEvt('tool_use', { action_label: (btn.id || btn.textContent || '').trim().slice(0, 60) });
+      }
+    }
+  }, { passive: true });
+  document.addEventListener('change', function(e) {
+    var el = e.target;
+    if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+    var now = Date.now();
+    if (now - lastToolTs > 4000) {
+      lastToolTs = now;
+      sendEvt('tool_use', { action_label: (el.id || el.name || el.tagName).slice(0, 60) });
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
