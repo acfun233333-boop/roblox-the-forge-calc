@@ -39,6 +39,15 @@
     { ore: 'rivalite', count: 0 }
   ];
 
+  // Support deep-linked recipe presets (?o1=demonite&c1=4&o2=magmaite&c2=4&o3=eye_ore&c3=4)
+  const q = new URLSearchParams(window.location.search);
+  for (let i = 0; i < 4; i++) {
+    const qo = q.get('o' + (i + 1));
+    const qc = q.get('c' + (i + 1));
+    if (qo && ORES.some(x => x.id === qo)) slotState[i].ore = qo;
+    if (qc !== null && !isNaN(parseInt(qc, 10))) slotState[i].count = Math.max(0, Math.min(50, parseInt(qc, 10)));
+  }
+
   function renderSlots() {
     slotsContainer.innerHTML = '';
     slotState.forEach((st, idx) => {
