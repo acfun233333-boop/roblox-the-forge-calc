@@ -1,29 +1,35 @@
-const urls = [
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/es/",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/pt/",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/ja/",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/zh/",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/darkryte-best-recipes.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/demonite-best-recipes.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/magmaite-best-recipes.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/eye-ore-crit-recipes.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/rivalite-best-recipes.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/best-katana-recipes-the-forge.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/best-greatsword-recipes-the-forge.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/best-armor-recipes-the-forge.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/30-percent-trait-threshold-guide.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/all-ores-tier-list-multipliers.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/about.html",
-  "https://acfun233333-boop.github.io/roblox-the-forge-calc/privacy.html"
-];
-fetch("https://api.indexnow.org/indexnow", {
-  method: "POST",
-  headers: { "Content-Type": "application/json; charset=utf-8" },
-  body: JSON.stringify({
-    host: "acfun233333-boop.github.io",
-    key: "f4c8a9e2b7d14036958e2a1c6f3b0d94",
-    keyLocation: "https://acfun233333-boop.github.io/roblox-the-forge-calc/f4c8a9e2b7d14036958e2a1c6f3b0d94.txt",
-    urlList: urls
-  })
-}).then(r => console.log("roblox-the-forge-calc IndexNow HTTP", r.status));
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+
+const HOST = 'acfun233333-boop.github.io';
+const KEY = 'f4c8a9e2b7d14036958e2a1c6f3b0d94';
+const BASE = `https://${HOST}/roblox-the-forge-calc`;
+
+function extractSitemapUrls(xml) {
+  const urls = [];
+  for (const m of String(xml || '').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const u = m[1].trim();
+    if (u) urls.push(u);
+  }
+  return urls;
+}
+
+function buildPayload(sitemapPath = path.join(__dirname, '..', 'sitemap.xml')) {
+  return {
+    host: HOST,
+    key: KEY,
+    keyLocation: `${BASE}/${KEY}.txt`,
+    urlList: extractSitemapUrls(fs.readFileSync(sitemapPath, 'utf8'))
+  };
+}
+
+if (require.main === module) {
+  fetch('https://api.indexnow.org/indexnow', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(buildPayload())
+  }).then((r) => console.log('roblox-the-forge-calc IndexNow HTTP', r.status));
+}
+
+module.exports = { HOST, KEY, extractSitemapUrls, buildPayload };
